@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://trubond-backend.onrender.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>TrueBond · Administration</title><link rel="stylesheet" href="styles.css"><script src="catalog.js" defer></script><script src="demo.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<div id="login" class="login">
+  <div class="login-intro"><div class="brand"><img src="assets/logo.png" alt=""><span>TrueBond<span class="brand-sub">ADMINISTRATION</span></span></div><div><p class="eyebrow">ESPACE DE GESTION</p><h1>Gardez le contrôle<br>de votre plateforme.</h1><p>Supervision des tests, des opérations financières et de l'assistance depuis un espace dédié.</p></div><div class="login-footer">Accès réservé aux administrateurs autorisés.</div></div>
+  <div class="login-panel"><form id="login-form"><div class="login-symbol">↗</div><h2>Connexion administrateur</h2><p class="muted">Renseignez vos identifiants individuels.</p><label for="admin-id">Identifiant administrateur</label><input id="admin-id" autocomplete="username" placeholder="UUID administrateur" required><label for="admin-key">Clé d’accès personnelle</label><input id="admin-key" type="password" autocomplete="current-password" placeholder="Clé confidentielle" required><button class="primary full" type="submit" id="login-submit">Se connecter →</button><p id="login-error" class="error" role="alert"></p><hr><button type="button" class="secondary full" id="demo">Explorer avec les données fictives</button><p class="small muted">La démonstration est séparée de la base de données.</p></form></div>
+</div>
+<div id="shell" class="shell" hidden>
+<aside id="sidebar"><div class="brand"><img src="assets/logo.png" alt=""><span>TrueBond<span class="brand-sub">ADMINISTRATION</span></span></div><nav id="nav"></nav><div class="sidebar-bottom"><span class="online-dot"></span><span id="mode-label"></span><button id="logout" class="text-button">Déconnexion ↗</button></div></aside>
+<main><header class="topbar"><div class="top-left"><button id="menu" class="secondary menu" aria-label="Menu">☰</button><span class="muted">Espace de gestion</span><span class="crumb">/</span><strong id="breadcrumb">Tableau de bord</strong></div><div class="top-right"><span id="demo-badge" class="badge warning" hidden>Démonstration</span><div class="avatar" id="avatar">A</div><div class="identity"><strong id="actor-name"></strong><span id="roles"></span></div></div></header>
+<div id="demo-controls" class="demo-controls" hidden><span>Données fictives · Tester les droits d’accès :</span><select id="demo-role" aria-label="Rôle simulé"><option value="SUPER_ADMIN">Super administrateur</option><option value="SUPPORT">Agent support</option><option value="FINANCE">Responsable financier</option></select></div>
+<div class="content" id="content" aria-live="polite"></div></main></div>
+<dialog id="detail"><div class="dialog-head"><div><p class="eyebrow">FICHE DÉTAILLÉE</p><h2 id="detail-title"></h2></div><button class="secondary" id="close-detail" aria-label="Fermer">×</button></div><div id="detail-body"></div></dialog>
+</body></html>
